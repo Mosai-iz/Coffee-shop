@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bean Boutique — Subscriptions & Offers</title>
+  <meta name="description" content="Monthly subscription plans and welcome discounts from Bean Boutique.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <button id="navToggle">☰</button>
+      <span class="brand">Bean Boutique</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coffee-selection.html">Coffee</a></li>
+          <li><a href="brewing-equipment.html">Equipment</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="shopping-cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+          <li><a href="special-offers.html" aria-current="page">Offers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="offers-hero">
+      <div class="overlay"></div>
+      <div class="hero-text">
+        <h1>Join the Bean Boutique Circle</h1>
+        <p>Curated coffees, exclusive tasting events, and perks designed for the true coffee lover.</p>
+      </div>
+    </section>
+
+    <section class="offer-cards">
+      <h2 class="visually-hidden">Subscription Plans</h2>
+      <article class="offer basic">
+        <h3>☕ Basic Subscription</h3>
+        <p class="price"><strong>$20 / month</strong></p>
+        <p>1 lb seasonal blend delivered monthly.</p>
+        <ul>
+          <li>✔ Free shipping</li>
+          <li>✔ Early event access</li>
+        </ul>
+        <button onclick="subscribe('Basic')">Subscribe — $20/mo</button>
+      </article>
+
+      <article class="offer premium">
+        <h3>🌟 Premium Subscription</h3>
+        <p class="price"><strong>$35 / month</strong></p>
+        <p>2 lbs single-origin + tasting notes and priority invites.</p>
+        <ul>
+          <li>✔ Free shipping</li>
+          <li>✔ Exclusive event seats</li>
+          <li>✔ Sample packs included</li>
+        </ul>
+        <button onclick="subscribe('Premium')">Subscribe — $35/mo</button>
+      </article>
+    </section>
+
+    <section class="discount">
+      <h3>🎁 Welcome Discount</h3>
+      <p>Get <strong>10% off</strong> your first order when you join our mailing list.</p>
+      <form id="signupInline" class="inline-signup" novalidate>
+        <input id="signupEmail" type="email" placeholder="name@example.com" required>
+        <button type="submit">Get 10% Off</button>
+      </form>
+    </section>
+
+    <div id="paymentModal" class="payment-modal hidden">
+      <div class="payment-box">
+        <span class="close-btn" onclick="closePaymentModal()">×</span>
+        <h3>Complete Your Subscription</h3>
+        <p id="selectedPlan">Plan: </p>
+
+        <form id="paymentForm" novalidate>
+          <label for="subName">Full Name</label>
+          <input type="text" id="subName" placeholder="John Deere" required>
+
+          <label for="subEmail">Email Address</label>
+          <input type="email" id="subEmail" placeholder="john@example.com" required>
+
+          <label>Payment Details</label>
+          <div class="mock-card">
+            <input type="text" placeholder="Card Number" maxlength="19">
+            <input type="text" placeholder="MM/YY" maxlength="5">
+            <input type="text" placeholder="CVC" maxlength="4">
+          </div>
+
+          <button type="submit" class="cta">Pay Now</button>
+          <button type="button" class="cta secondary" onclick="closePaymentModal()">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Bean Boutique — Fresh brews, curated for you.</p>
+    </div>
+  </footer>
+
+  <form action="/submit" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required oninput="sanitizeInput(this)">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required oninput="sanitizeInput(this)">
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    function sanitizeInput(input) {
+      input.value = input.value.replace(/[<>]/g, ''); // Remove < > to block tags
+      if (!/^[a-zA-Z0-9\s@.]+$/.test(input.value)) { // Basic regex check
+        input.setCustomValidity('Invalid characters detected.');
+      } else {
+        input.setCustomValidity('');
+      }
+    }
+  </script>
+
+  <script src="js/global.js"></script>
+  <script src="js/plugins-init.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/offers.js"></script>
+</body>
+</html>

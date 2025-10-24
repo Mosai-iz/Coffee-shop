@@ -1,0 +1,1069 @@
+/* ---------- Bean Boutique ---------- */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Coffee-Inspired Palette ---------- */
+:root {
+  --espresso: #4b2e2e;    
+  --caramel: #d9a441;     
+  --cream: #fdf6f0;       
+  --foam: #fffaf5;        
+  --text: #2c2c2c;        
+}
+
+/* ---------- Base Typography ---------- */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--cream);
+  color: var(--text);
+}
+h1, h2, h3 {
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: var(--espresso);
+}
+p { margin-bottom: 1em; }
+.lead { font-size: 1.1em; }
+
+/* ---------- Layout Container ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1em;
+}
+
+/* ---------- Header & Footer ---------- */
+header, footer {
+  background: var(--espresso);
+  color: var(--foam);
+  padding: 1.2em;
+  border-bottom: 4px solid var(--caramel);
+}
+.brand {
+  font-family: 'Georgia', serif;
+  font-size: 1.8em;
+  color: var(--foam);
+}
+footer {
+  text-align: center;
+  font-size: 0.9em;
+  border-top: 4px solid var(--caramel);
+}
+
+/* ---------- Navigation ---------- */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+nav a {
+  color: var(--foam);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.3em 0.6em;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+nav a:hover,
+nav a[aria-current="page"] {
+  background: var(--caramel);
+  color: var(--espresso);
+}
+
+/* ---------- Mobile Navigation ---------- */
+#navToggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  color: var(--foam);
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  #navToggle {
+    display: inline-block;
+    margin-right: 1em;
+  }
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: var(--espresso);
+    padding: 1em;
+    border-radius: 6px;
+  }
+  nav ul.open { display: flex; }
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--cream), #f0e0d1, var(--foam));
+  background-size: 400% 400%;
+  animation: bgShift 15s ease infinite;
+  padding: 4em 1em;
+  text-align: center;
+  overflow: hidden;
+}
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-copy h2 {
+  font-size: 1.6em;
+  color: var(--espresso);
+}
+.hero-copy p {
+  font-size: 1.05em;
+  color: #5a463f;
+}
+.cta {
+  display: inline-block;
+  background: var(--caramel);
+  color: var(--espresso);
+  padding: 0.6em 1.2em;
+  margin: 0.6em;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.cta:hover {
+  background: var(--espresso);
+  color: var(--foam);
+}
+
+/* ---------- Steam & Mug Animation ---------- */
+.steam-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 160px;
+  pointer-events: none;
+}
+.coffee-mug {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  fill: rgba(75, 46, 46, 0.25);
+  animation: mugGlow 6s ease-in-out infinite alternate;
+}
+@keyframes mugGlow {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+.coffee-steam path {
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: riseSteam 5s ease-in-out infinite;
+}
+@keyframes riseSteam {
+  0% { stroke-dashoffset: 20; opacity: 0; transform: translateY(15px); }
+  50% { opacity: 0.8; transform: translateY(-10px); }
+  100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-25px); }
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: var(--foam);
+  max-width: 420px;
+  margin: auto;
+  padding: 2em 1.5em;
+  border-radius: 10px;
+  border: 2px solid var(--caramel);
+  box-shadow: 0 6px 18px rgba(75,46,46,0.3);
+  position: relative;
+  text-align: center;
+}
+.modal-content h2 {
+  color: var(--espresso);
+  font-family: 'Georgia', serif;
+}
+.modal-close {
+  position: absolute;
+  top: 8px; right: 12px;
+  background: none;
+  border: none;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+/* ---------- Product & Equipment Cards ---------- */
+#catalog, .equipment-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 1em;
+  margin: 2em 0;
+}
+.product, .equip {
+  background: var(--foam);
+  border: 1px solid var(--caramel);
+  border-radius: 8px;
+  box-shadow: 2px 2px 8px rgba(75,46,46,0.15);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+.product:hover, .equip:hover {
+  transform: translateY(-4px);
+  box-shadow: 3px 3px 10px rgba(75,46,46,0.25);
+}
+
+/* ---------- Equipment Hover Overlay ---------- */
+.equip-header {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.equip-header img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  object-position: center;
+  background-color: #fffaf5;
+  border-radius: 10px;
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.equip-header:hover img {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+/* ---------- Equipment Hover Overlay ---------- */
+.equip-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 100%);
+  width: 85%;
+  background: rgba(75,46,46,0.92);
+  color: var(--foam);
+  padding: 0.8em 1.2em;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.25);
+  text-align: center;
+  pointer-events: none;
+}
+
+.equip-header:hover .equip-overlay {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.equip-overlay p {
+  margin: 0;
+}
+
+/* ---------- Equipment Section ---------- */
+.equipment-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.equipment-section h2 {
+  font-size: 1.9rem;
+  color: var(--espresso);
+  margin-bottom: 0.5rem;
+}
+
+.equipment-section .lead {
+  color: var(--mocha);
+  max-width: 650px;
+  margin: 0 auto 2rem;
+}
+
+/* ---------- Equipment Grid ---------- */
+.equipment-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.equip {
+  background: var(--foam);
+  border: 1px solid var(--caramel);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  width: 280px;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.equip:hover {
+  transform: translateY(-5px);
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+@media (max-width: 768px) {
+  .equipment-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ---------- Buttons ---------- */
+button, .cta, .buy-btn, .book-btn {
+  background: var(--caramel);
+  color: var(--espresso);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+button:hover, .cta:hover, .buy-btn:hover, .book-btn:hover {
+  background: var(--espresso);
+  color: var(--foam);
+  transform: translateY(-2px);
+}
+
+/* ---------- Events Page ---------- */
+.events-hero {
+  position: relative;
+  background: url('../assets/img/coffee-event-hero.jpg') center/cover no-repeat;
+  color: var(--foam);
+  text-align: center;
+  padding: 5em 1em;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1.5em;
+  box-shadow: 0 5px 16px rgba(75,46,46,0.25);
+}
+
+.events-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(75,46,46,0.55);
+  backdrop-filter: blur(2px);
+}
+
+.events-hero .hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ---------- Events Section ---------- */
+.event-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.event-grid h2 {
+  font-size: 1.8rem;
+  color: #3a1e0f;
+  margin-bottom: 0.5rem;
+}
+
+.event-grid .lead {
+  max-width: 600px;
+  margin: 0 auto 1rem;
+  color: #5a4632;
+  line-height: 1.5;
+}
+
+.event-card {
+  background: #fffaf5;
+  border: 1px solid #e0d6c8;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+  width: 100%;
+  max-width: 700px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.event-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.event-content {
+  padding: 1rem 1.25rem;
+}
+
+.event-content h3 {
+  color: #3a1e0f;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.event-content p {
+  color: #4a3b2c;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.event-meta {
+  font-size: 0.9em;
+  color: #5e4632;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.book-btn {
+  background: #b3824c;
+  color: #fffaf5;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #8a6137;
+}
+
+/* ---------- Event Registration Form ---------- */
+.event-registration {
+  background: #fffaf5;
+  border-top: 2px solid #e0d6c8;
+  padding: 2rem;
+  text-align: center;
+  margin-top: 3rem;
+  border-radius: 10px;
+}
+
+.event-registration h2 {
+  color: #3a1e0f;
+  margin-bottom: 0.5rem;
+}
+
+.event-registration .lead {
+  color: #5a4632;
+  margin-bottom: 1.5rem;
+}
+
+#eventSignup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+#eventSignup label {
+  font-weight: 600;
+  text-align: left;
+  color: #3a1e0f;
+}
+
+#eventSignup input {
+  padding: 0.7rem;
+  border: 1px solid #d4c5b7;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+#eventSignup input:focus {
+  border-color: #b3824c;
+  outline: none;
+}
+
+#eventSignup .cta {
+  background: #b3824c;
+  color: #fffaf5;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#eventSignup .cta:hover {
+  background: #8a6137;
+}
+
+/* ---------- Toast Notification ---------- */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--caramel);
+  color: var(--espresso);
+  padding: 0.75em 1.1em;
+  border-radius: 6px;
+  font-size: 0.95em;
+  font-weight: 600;
+  max-width: 280px;
+  width: fit-content;
+  text-align: center;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 9999;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast::before {
+  content: "☕";
+  margin-right: 0.4em;
+  font-size: 1.1em;
+}
+@media (max-width: 600px) {
+  .toast {
+    bottom: 15px;
+    right: 15px;
+    font-size: 0.9em;
+    max-width: 90%;
+  }
+}
+
+/* ---------- Coffee Selection Visual ---------- */
+#catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8em;
+  margin: 2.5em 0;
+}
+
+.product {
+  background: var(--foam);
+  border: 1px solid var(--caramel);
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 4px 12px rgba(75,46,46,0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(75,46,46,0.25);
+}
+
+.product-header img {
+  width: 100%;
+  height: 280px; 
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.product-header img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.product h3 {
+  margin-top: 0.8em;
+  font-size: 1.1em;
+  color: var(--espresso);
+}
+
+.product p {
+  color: #5a463f;
+  font-size: 0.95em;
+  margin-top: 0.4em;
+}
+
+/* ---------- Homepage Signature Image Fix ---------- */
+.home-gallery,
+.catalog-sample {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5em;
+  margin: 2em 0;
+}
+
+.home-gallery img,
+.catalog-sample img {
+  width: 220px;                 
+  height: 220px;                
+  object-fit: cover;            
+  object-position: center;
+  border-radius: 50%;           
+  border: 4px solid var(--caramel);
+  box-shadow: 0 4px 12px rgba(75,46,46,0.25);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.home-gallery img:hover,
+.catalog-sample img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+@media (max-width: 768px) {
+  .home-gallery img,
+  .catalog-sample img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ---------- Homepage Slideshow Image Fix ---------- */
+.slideshow {
+  position: relative;
+  max-width: 900px;         
+  height: 380px;            
+  margin: 2em auto;
+  overflow: hidden;
+  border: 4px solid var(--espresso);
+  border-radius: 10px;
+  background: var(--foam);
+  box-shadow: 0 4px 12px rgba(75,46,46,0.2);
+}
+
+.slideshow figure {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 1;
+}
+
+.slideshow figure.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.slideshow figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        
+  object-position: center;  
+  display: block;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.slideshow figure img:hover {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.slideshow figure figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(75, 46, 46, 0.8);
+  color: var(--foam);
+  font-size: 0.9em;
+  padding: 0.7em;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .slideshow {
+    max-width: 95%;
+    height: 260px;          
+  }
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--espresso);
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.9em;
+  padding: 0.3em 0.6em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.remove-btn:hover {
+  color: var(--caramel);
+  transform: scale(1.1);
+}
+
+/* ---------- Offers Hero ---------- */
+.offers-hero {
+  position: relative;
+  background: linear-gradient(135deg, #fdf6f0, #e6d0b8), url('../assets/img/coffee-beans-banner.jpg') center/cover no-repeat;
+  color: var(--espresso);
+  text-align: center;
+  padding: 5em 1em;
+  border-radius: 12px;
+  margin: 1.5em 0 3em;
+  box-shadow: 0 6px 16px rgba(75,46,46,0.2);
+}
+.offers-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+}
+.offers-hero .hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.offers-hero h1 {
+  font-size: 2.2em;
+  color: var(--espresso);
+}
+.offers-hero p {
+  font-size: 1.1em;
+  color: #5a463f;
+}
+
+/* ---------- Offer Cards ---------- */
+.offer-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2em;
+  margin: 3em 0;
+}
+.offer {
+  background: var(--foam);
+  border: 2px solid var(--caramel);
+  border-radius: 10px;
+  padding: 2em 1.5em;
+  box-shadow: 0 4px 12px rgba(75,46,46,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.offer:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(75,46,46,0.25);
+}
+.offer h3 {
+  color: var(--espresso);
+  font-size: 1.4em;
+  margin-bottom: 0.5em;
+}
+.offer .price {
+  font-size: 1.2em;
+  color: var(--caramel);
+  font-weight: bold;
+  margin-bottom: 0.8em;
+}
+.offer ul {
+  list-style: none;
+  padding: 0;
+  margin: 1em 0;
+  color: #5a463f;
+}
+.offer ul li {
+  margin-bottom: 0.4em;
+}
+.offer button {
+  background: var(--caramel);
+  color: var(--espresso);
+  border: none;
+  padding: 0.6em 1.2em;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.offer button:hover {
+  background: var(--espresso);
+  color: var(--foam);
+  transform: translateY(-2px);
+}
+
+.offer-cards {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.offer-cards h2 {
+  margin-bottom: 1.5rem; 
+  font-size: 1.8rem;
+  color: var(--espresso);
+}
+
+.offer-cards article {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.offer-cards .offer {
+  display: inline-block;
+  width: 280px;
+  background: var(--foam);
+  border: 2px solid var(--caramel);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 0 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 768px) {
+  .offer-cards {
+    flex-direction: column; /* stack vertically on small screens */
+  }
+
+  .offer-cards .offer {
+    width: 90%;
+    margin: 1rem auto;
+  }
+}
+
+/* ---------- Discount Section ---------- */
+.discount {
+  background: linear-gradient(to right, #fffaf5, #f8e9cf);
+  border: 2px dashed var(--caramel);
+  border-radius: 10px;
+  padding: 2em 1.5em;
+  text-align: center;
+  margin-top: 3em;
+  box-shadow: 0 3px 8px rgba(75,46,46,0.15);
+}
+.discount h3 {
+  color: var(--espresso);
+  margin-bottom: 0.4em;
+}
+.discount form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em;
+  margin-top: 1em;
+}
+.discount input[type="email"] {
+  padding: 0.6em;
+  border: 1px solid var(--caramel);
+  border-radius: 6px;
+  font-size: 0.95em;
+  width: 240px;
+}
+.discount button {
+  background: var(--espresso);
+  color: var(--foam);
+  padding: 0.6em 1.2em;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.discount button:hover {
+  background: var(--caramel);
+  color: var(--espresso);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .offer-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Cart Item Thumbnails ---------- */
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  background: var(--foam);
+  border: 1px solid var(--caramel);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  margin-bottom: 0.8em;
+  box-shadow: 0 2px 6px rgba(75,46,46,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cart-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(75,46,46,0.15);
+}
+
+.cart-thumb {
+  width: 70px;             
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background-color: #fff;
+  border: 1px solid #e0caa1;
+}
+
+.cart-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cart-details h4 {
+  font-size: 1em;
+  margin-bottom: 0.2em;
+  color: var(--espresso);
+}
+
+.cart-details p {
+  font-size: 0.9em;
+  color: #5a463f;
+  margin: 0.1em 0;
+}
+
+.registered {
+  font-weight: bold;
+  color: green;
+  font-size: 0.9em;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #c0392b;
+  font-size: 1.2em;
+  cursor: pointer;
+  padding: 0.2em 0.4em;
+  transition: color 0.2s ease;
+}
+.remove-btn:hover {
+  color: #e74c3c;
+}
+
+/* ---------- Cart Section Headings ---------- */
+#coffeeCart, #equipmentCart, #eventCart {
+  margin-bottom: 2em;
+}
+#coffeeCart h3, #equipmentCart h3, #eventCart h3 {
+  margin-bottom: 0.6em;
+  color: var(--espresso);
+  border-bottom: 2px solid var(--caramel);
+  padding-bottom: 0.3em;
+}
+
+/* ===== Payment Modal ===== */
+.payment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  transition: opacity 0.3s ease;
+}
+.payment-modal.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.payment-box {
+  background: #fff;
+  padding: 2em;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  position: relative;
+}
+.payment-box h3 {
+  margin-top: 0;
+  color: var(--espresso);
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: #666;
+}
+.payment-box label {
+  display: block;
+  margin-top: 1em;
+  font-weight: 600;
+}
+.payment-box input {
+  width: 100%;
+  padding: 0.6em;
+  margin-top: 0.3em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+.mock-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.5em;
+  margin-top: 0.3em;
+}
+.payment-box .cta {
+  width: 100%;
+  margin-top: 1em;
+}
+
+/* ---------- Map Section ---------- */
+.map-section {
+  text-align: center;
+  margin: 2em 0;
+}
+
+.map-container {
+  max-width: 600px;
+  margin: 1.5em auto;
+  padding: 0.5em;
+  background: var(--foam);
+  border-radius: 10px;
+  border: 2px solid var(--caramel);
+  box-shadow: 0 4px 12px rgba(75,46,46,0.15);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .map-container {
+    max-width: 90%;
+  }
+
+  .map-container iframe {
+    height: 250px;
+  }
+}

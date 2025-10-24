@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bean Boutique — Coffee Selection</title>
+  <meta name="description" content="Explore Bean Boutique's curated single-origin coffees and blends with tasting notes and brewing tips.">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <button id="navToggle">☰</button>
+      <span class="brand">Bean Boutique</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coffee-selection.html" aria-current="page">Coffee</a></li>
+          <li><a href="brewing-equipment.html">Equipment</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="shopping-cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+          <li><a href="special-offers.html">Offers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 data-aos="fade-down">Curated Blends & Single-Origin Coffees</h2>
+    <p class="lead" data-aos="fade-down" data-aos-delay="100">
+      Our tasting notes are detailed and sensorial — each roast has its signature aroma and texture.
+    </p>
+
+    <section id="catalog" aria-live="polite">
+      <h2> Our Coffee Catalog</h2>
+       <label for="pageSearch" class="visually-hidden">Search blends</label>
+       <input id="pageSearch" aria-label="Search coffee blends" placeholder="Search by name or tasting notes (e.g. jasmine, chocolate)" type="search">
+      <article class="product" data-aos="fade-up" data-title="Ethiopian Yirgacheffe jasmine lemon silky">
+        <div class="product-header">
+          <img src="assets/img/Ethiopian_Yirgacheffe_coffee_bag.jpg" alt="Ethiopian Yirgacheffe Coffee Beans" loading="lazy" decoding="async">
+          <div class="product-overlay">
+            <p>Floral jasmine, bright lemon, and silky citrus clarity.</p>
+          </div>
+        </div>
+        <h3>Ethiopian Yirgacheffe — Single-Origin (Light)</h3>
+        <p class="usage"><strong>Usage tips:</strong> Best with pour-over to highlight acidity. Brew at 195°F for 3 minutes.</p>
+        <div class="product-actions">
+          <button class="buy-btn" onclick="addToCart({
+            id: 'Ethiopian_Yirgacheffe_Coffee',
+            name: 'Ethiopian Yirgacheffe Coffee',
+            price: 12.00,
+            type: 'coffee',
+            image: 'assets/img/Ethiopian_Yirgacheffe_coffee_bag.jpg'
+          })">
+            <span class="cart-icon">🛒</span> Add to cart — $12.00
+          </button>
+        </div>
+      </article>
+
+      <article class="product" data-aos="fade-up" data-aos-delay="100" data-title="Kenyan AA strawberry blackcurrant wine">
+        <div class="product-header">
+          <img src="assets/img/Kenya_aa_coffee_bag.jpg" alt="Kenyan AA Coffee Beans" loading="lazy" decoding="async">
+          <div class="product-overlay">
+             <p>Ripe strawberry, blackcurrant, and wine-like acidity.</p>
+          </div>
+        </div>
+        <h3>Kenyan AA — Unique Variety</h3>
+        <p class="usage"><strong>Usage tips:</strong> Use AeroPress for concentrated extraction; steep 2 minutes.</p>
+        <div class="product-actions">
+          <button class="buy-btn" onclick="addToCart({
+            id: 'Kenya_AA_Coffee',
+            name: 'Kenyan AA Coffee',
+            price: 14.00,
+            type: 'coffee',
+            image: 'assets/img/Kenya_aa_coffee_bag.jpg'
+          })">
+            <span class="cart-icon">🛒</span> Add to cart — $14.00
+          </button>
+        </div>
+      </article>
+
+      <article class="product" data-aos="fade-up" data-aos-delay="200" data-title="Brazilian Santos hazelnut toffee balanced">
+        <div class="product-header">
+          <img src="assets/img/brazilian_santos.jpg" alt="Brazilian Santos Coffee Beans" loading="lazy" decoding="async">
+          <div class="product-overlay">
+            <p>Balanced sweetness with hazelnut and toffee notes.</p>
+          </div>
+        </div>
+        <h3>Brazilian Santos — Medium Blend</h3>
+        <p class="usage"><strong>Usage tips:</strong> Ideal for drip brewers; medium grind, smooth finish.</p>
+        <div class="product-actions">
+          <button class="buy-btn" onclick="addToCart({
+            id: 'Brazilian_Santos',
+            name: 'Brazilian Santos Coffee',
+            price: 10.00,
+            type: 'coffee',
+            image: 'assets/img/brazilian_santos.jpg'
+          })">
+            <span class="cart-icon">🛒</span> Add to cart — $10.00
+          </button>
+        </div>
+      </article>
+
+      <article class="product" data-aos="fade-up" data-aos-delay="300" data-title="Colombian Supremo caramel cranberry nutty">
+        <div class="product-header">
+          <img src="assets/img/Colombian_supremo.jpg" alt="Colombian Supremo Coffee Beans" loading="lazy" decoding="async">
+          <div class="product-overlay">
+            <p>Sweet caramel, tart cranberry, and a nutty undertone.</p>
+          </div>
+        </div>
+        <h3>Colombian Supremo — Blend (Medium)</h3>
+        <p class="usage"><strong>Usage tips:</strong> Perfect for French press at a 1:15 ratio.</p>
+        <div class="product-actions">
+          <button class="buy-btn" onclick="addToCart({
+            id: 'Colombian_Supremo',
+            name: 'Colombian Supremo Coffee',
+            price: 11.00,
+            type: 'coffee',
+            image: 'assets/img/Colombian_supremo.jpg'
+          })">
+            <span class="cart-icon">🛒</span> Add to cart — $11.00
+          </button>
+        </div>
+      </article>
+
+      <article class="product" data-aos="fade-up" data-aos-delay="400" data-title="Guatemalan Antigua chocolate clove smooth roast">
+        <div class="product-header">
+          <img src="assets/img/guatemalan_antigua.jpg" alt="Guatemalan Antigua Coffee Beans" loading="lazy" decoding="async">
+          <div class="product-overlay">
+            <p>Dark chocolate, clove spice, and smooth roastiness.</p>
+          </div>
+        </div>
+        <h3>Guatemalan Antigua — Dark Blend</h3>
+        <p class="usage"><strong>Usage tips:</strong> Best for espresso — double shot pull for crema.</p>
+        <div class="product-actions">
+          <button class="buy-btn" onclick="addToCart({
+            id: 'Guatemalan_Antigua',
+            name: 'Guatemalan Antigua Coffee',
+            price: 13.00,
+            type: 'coffee',
+            image: 'assets/img/guatemalan_antigua.jpg'
+          })">
+            <span class="cart-icon">🛒</span> Add to cart — $13.00
+          </button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><p>&copy; 2025 Bean Boutique</p></div>
+  </footer>
+
+  <script src="js/search.js"></script>
+  <script src="js/plugins-init.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/lazyload.js"></script>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 900,
+      easing: 'ease-in-out',
+      once: true,
+      offset: 80
+    });
+  </script>
+</body>
+</html>

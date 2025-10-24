@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bean Boutique — Coffee Events & Workshops</title>
+  <meta name="description" content="Join Bean Boutique’s coffee tasting sessions, brewing workshops, and latte-art throwdowns. Learn, sip, and connect.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <button id="navToggle">☰</button>
+      <span class="brand">Bean Boutique</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coffee-selection.html">Coffee</a></li>
+          <li><a href="brewing-equipment.html">Equipment</a></li>
+          <li><a href="events.html" aria-current="page">Events</a></li>
+          <li><a href="shopping-cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+          <li><a href="special-offers.html">Offers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="events-hero">
+      <div class="overlay"></div>
+      <div class="hero-text">
+        <h2>Experience Coffee Beyond the Cup</h2>
+        <p>From origin tastings to barista battles — connect, learn and sip like never before.</p>
+        <a href="#upcoming" class="cta">Join an Event</a>
+      </div>
+    </section>
+
+    <section id="upcoming" class="event-grid">
+      <h2>Upcoming Events</h2>
+      <p class="lead">Reserve your spot early — most sessions fill fast due to limited seating.</p>
+
+      <article class="event-card">
+        <img src="assets/img/coffee_tasting_session.jpg" alt="Coffee tasting session">
+        <div class="event-content">
+          <h3>Global Tasting Tour — East Africa Edition</h3>
+          <p>Explore the floral notes of Ethiopian Yirgacheffe and the boldness of Kenyan AA with our head roaster.</p>
+          <p class="event-meta">📅 October 25, 2025 — 2:00 PM | 📍 Bean Boutique Roastery</p>
+          <button class="book-btn" onclick="bookEvent({
+            id:'tasting_eastafrica_2025',
+            name:'Global Tasting Tour — East Africa Edition',
+            price:15.00,
+            date:'October 25, 2025 — 2:00 PM',
+            image:'assets/img/coffee_tasting_session.jpg',
+            type:'event'
+          })">Reserve Seat ($15)</button>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <img src="assets/img/latte_art_competition.jpg" alt="Latte art competition">
+        <div class="event-content">
+          <h3>Latte Art Throwdown 2025</h3>
+          <p>Show off your pour skills or cheer on local baristas as they compete for the “Golden Mug”.</p>
+          <p class="event-meta">📅 November 12, 2025 — 5:30 PM | 📍 Boutique Café Lounge</p>
+          <button class="book-btn" onclick="bookEvent({
+            id:'latte_art_throwdown_2025',
+            name:'Latte Art Throwdown 2025 (Audience)',
+            price:0.00,
+            date:'November 12, 2025 — 5:30 PM',
+            image:'assets/img/latte_art_competition.jpg',
+            type:'event'
+          })">Join the Audience (Free)</button>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <img src="assets/img/coffee_brewing_workshop.jpg" alt="Coffee brewing workshop">
+        <div class="event-content">
+          <h3>Masterclass: Brewing Like a Pro</h3>
+          <p>Hands-on workshop covering V60, AeroPress, and espresso fundamentals. Equipment provided.</p>
+          <p class="event-meta">📅 December 3, 2025 — 11:00 AM | 📍 Training Lab</p>
+          <button class="book-btn" onclick="bookEvent({
+           id:'brew_masterclass_2025',
+           name:'Masterclass: Brewing Like a Pro',
+           price:25.00,
+           date:'December 3, 2025 — 11:00 AM',
+           image:'assets/img/coffee_brewing_workshop.jpg',
+           type:'event'
+          })">Register Now ($25)</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="event-registration">
+      <h2>Register for an Event</h2>
+      <p class="lead">Sign up to confirm your participation. You’ll receive a confirmation email shortly.</p>
+
+      <form id="eventSignup" action="mailto:events@beanboutique.com" method="post" enctype="text/plain">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" name="First Name" required placeholder="Enter your first name">
+
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" name="Last Name" required placeholder="Enter your last name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="Email" required placeholder="name@example.com">
+
+        <button type="submit" class="cta">Submit Registration</button>
+      </form>
+    </section>
+  </main>
+    
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Bean Boutique — Brewing connections that last.</p>
+    </div>
+  </footer>
+
+  <form action="/submit" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required oninput="sanitizeInput(this)">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required oninput="sanitizeInput(this)">
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    function sanitizeInput(input) {
+      input.value = input.value.replace(/[<>]/g, ''); // Remove < > to block tags
+      if (!/^[a-zA-Z0-9\s@.]+$/.test(input.value)) { // Basic regex check
+          input.setCustomValidity('Invalid characters detected.');
+      } else {
+        input.setCustomValidity('');
+      }
+    }
+  </script>
+
+  <script src="js/global.js"></script>
+  <script src="js/plugins-init.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

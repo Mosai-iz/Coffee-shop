@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bean_Boutique-Handcrafted_Coffee </title>
+  <meta name="description" content="Bean Boutique — artisan coffee blends, brewing gear, and community workshops. Discover single-origin beans and subscription plans.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="brand">Bean-Boutique</h1>
+      <button id="navToggle" aria-label="Toggle navigation">☰</button>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coffee-selection.html">Coffee</a></li>
+          <li><a href="brewing-equipment.html">Brewing</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="shopping-cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+          <li><a href="special-offers.html">Offers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+   <section class="slideshow" data-aos="zoom-in" aria-roledescription="carousel" aria-label="Featured images">      <button class="prev" aria-label="Previous slide">&#10094;</button>
+      <div class="slides" role="list">
+        <figure>
+          <img src="assets/img/coffee-beans.jpg" alt="High-quality close-up of roasted coffee beans" loading="lazy" decoding="async">
+          <figcaption>Rich, aromatic beans ready for brewing — direct from our roastery.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/people_sipping_coffee.jpg" alt="Group of people in café sipping lattes" loading="lazy" decoding="async">
+          <figcaption>Warm, inviting moments — coffee as connection.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/brewing_equipment_montage.png" alt="Assorted brewing equipment montage" loading="lazy" decoding="async">
+          <figcaption>Tools of the trade — beautiful, precise, essential.</figcaption>
+        </figure>
+      </div>
+      <button class="next" aria-label="Next slide">&#10095;</button>
+    </section>
+
+    <section class="hero" data-aos="fade-up">
+      <div class="container hero-copy">
+        <h2>Welcome to Bean Boutique</h2>
+        <p>Curated single-origin coffees and pro-grade equipment. Fresh roast, fresh design.</p>
+        <a href="coffee-selection.html" class="cta">Explore Blends</a>
+        <a href="brewing-equipment.html" class="cta secondary">Shop Equipment</a>
+        <a class="cta secondary" href="events.html">See Events</a>
+
+      </div>
+
+      <div class="steam-wrap" aria-hidden="true">
+        <svg class="coffee-mug" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+          <path d="M60 130 h80 a10 10 0 0 1 10 10 v25 a10 10 0 0 1 -10 10 h-80 a10 10 0 0 1 -10 -10 v-25 a10 10 0 0 1 10 -10 z" fill="rgba(75,46,46,0.25)" />
+          <path d="M150 145 a15 15 0 0 1 0 20" stroke="rgba(75,46,46,0.25)" stroke-width="4" fill="none" />
+        </svg>
+
+        <svg class="coffee-steam" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+          <path d="M90,180 C90,140 110,120 100,80" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" />
+          <path d="M110,180 C110,140 130,120 120,80" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" />
+          <path d="M130,180 C130,140 150,120 140,80" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="container preview" data-aos="fade-up" data-aos-delay="150">
+      <h2>Our Signature Picks</h2>
+      <p class="lead">Browse single-origin beans and artisan gear hand-selected for everyday excellence.</p>
+      <div class="catalog-sample">
+        <article class="sample-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="assets/img/Kenya_aa_coffee_bag.jpg" alt="Kenyan AA coffee bag">
+          <h3>Kenya AA</h3>
+        </article>
+        <article class="sample-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="assets/img/AeroPress.jpg" alt="AeroPress coffee brewer" loading="lazy" decoding="async">
+          <h3>AeroPress</h3>
+        </article>
+        <article class="sample-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="assets/img/french_press.jpg" alt="French Press brewer" loading="lazy" decoding="async">
+          <h3>French Press</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="container map-section" data-aos="fade-up" data-aos-delay="150">
+      <h2>Visit Us</h2>
+      <p class="lead">Find Bean Boutique for your coffee fix and upcoming events.</p>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.815496072523!2d36.8208405!3d-1.2843567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMTcnMDMuNyJTIDM2wrA0OScxOC4yIkU!5e0!3m2!1sen!2sus!4v1698273600000!5m2!1sen!2sus" 
+          width="100%" 
+          height="300" 
+          style="border: 2px solid var(--caramel); border-radius: 10px; box-shadow: 0 4px 12px rgba(75,46,46,0.15);" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          aria-label="Map showing Bean Boutique location">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer data-aos="fade-up">
+    <div class="container">
+      <p>&copy; 2025 Bean Boutique — Crafted with care.</p>
+    </div>
+  </footer>
+
+  <div id="welcomeModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-content" data-aos="zoom-in">
+      <button class="modal-close" aria-label="Close welcome dialog">&times;</button>
+      <h2 id="welcomeTitle">Welcome to Bean Boutique</h2>
+      <p>Sign up now and get <strong>10% off</strong> on your first order. We’ll send roast notes and brewing tips.</p>
+      <form id="modalSignup" novalidate>
+        <label for="modalEmail">Email address</label>
+        <input id="modalEmail" type="email" inputmode="email" required placeholder="name@example.com" aria-required="true">
+        <div class="modal-actions">
+          <button type="submit">Get 10% off</button>
+          <button type="button" class="modal-close">No thanks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/modal.js"></script>
+  <script src="js/slideshow.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/plugins-init.js"></script>
+  <script src="js/lazyload.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 900,
+      easing: 'ease-out-cubic',
+      once: true,
+      mirror: false
+    });
+  </script>
+</body>
+</html>

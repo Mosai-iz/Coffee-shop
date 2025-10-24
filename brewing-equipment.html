@@ -1,0 +1,157 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bean Boutique — Brewing Equipment</title>
+  <meta name="description" content="Espresso machines, French presses, AeroPress, V60 and Moka pots — explore premium brewing gear.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">      
+      <button id="navToggle">☰</button>
+      <span class="brand">Bean Boutique</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coffee-selection.html">Coffee</a></li>
+          <li><a href="brewing-equipment.html" aria-current="page">Equipment</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="shopping-cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+          <li><a href="special-offers.html">Offers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Tools & Technique</h2>
+      <p class="lead">Great coffee needs great tools — precision-built, reliable and styled for your countertop. Hover each card for usage tips or click on "Add to cart" for a quick-buy.</p>
+      <div id="catalog" aria-live="polite">
+       
+        <article class="equip" data-tip="Grind fine, tamp evenly, and pull 25–30s at 9 bars. Clean the portafilter daily.">
+          <div class="equip-header">
+            <img src="assets/img/espresso_machine.jpg" alt="Espresso Machine" loading="lazy" decoding="async">
+            <div class="equip-overlay">
+              <p>Grind fine, tamp evenly, and pull 25–30s at 9 bars. Clean portafilter daily.</p>
+            </div>
+          </div>
+          <h3>Espresso Machine</h3>
+          <p class="desc">Lever or pump models for pressurized espresso perfection.</p>
+          <div class="product-actions">
+            <button class="buy-btn" onclick="addToCart({
+              id: 'Espresso_Machine',
+              name: 'Espresso Machine',
+              price: 249.00,
+              type: 'equipment',
+              image: 'assets/img/espresso_machine.jpg'
+            })">
+              <span class="cart-icon">🛒</span> Add to cart — $249.00
+            </button>
+          </div>
+        </article>
+
+        <article class="equip" data-tip="Coarse grind, 4-minute steep. Press slowly to avoid sediment. Ratio 1:12.">
+          <div class="equip-header">
+            <img src="assets/img/french_press.jpg" alt="French Press Brewer" loading="lazy" decoding="async">
+            <div class="equip-overlay">
+              <p>Use coarse grind. Steep 4 mins, press gently to reduce sediment.</p>
+            </div>
+          </div>
+          <h3>French Press</h3>
+          <p class="desc">Classic carafe with plunger for slow, flavorful extraction.</p>
+          <div class="product-actions">
+            <button class="buy-btn" onclick="addToCart({
+              id: 'French_Press',
+              name: 'French Press',
+              price: 35.00,
+              type: 'equipment',
+              image: 'assets/img/french_press.jpg'
+            })">
+              <span class="cart-icon">🛒</span> Add to cart — $35.00
+            </button>
+          </div>
+        </article>
+
+        <article class="equip" data-tip="Medium-fine grind. Heat on low; stop at first sputter to avoid bitterness.">
+          <div class="equip-header">
+            <img src="assets/img/moka_pot.jpg" alt="Moka Pot" loading="lazy" decoding="async">
+            <div class="equip-overlay">
+              <p>Medium-fine grind. Heat low and stop at first sputter to prevent bitterness.</p>
+            </div>
+          </div>
+          <h3>Moka Pot</h3>
+          <p class="desc">Compact percolator for rich, strong espresso at home.</p>
+          <div class="product-actions">
+            <button class="buy-btn" onclick="addToCart({
+              id: 'Moka_Pot',
+              name: 'Moka Pot',
+              price: 29.00,
+              type: 'equipment',
+              image: 'assets/img/moka_pot.jpg'
+            })">
+              <span class="cart-icon">🛒</span> Add to cart — $29.00
+            </button>
+          </div>
+        </article>
+
+        <article class="equip" data-tip="Medium grind. Bloom 30s, pour in spirals for clarity and nuance.">
+          <div class="equip-header">
+            <img src="assets/img/pour_over_dripper.jpg" alt="Pour-Over Dripper V60" loading="lazy" decoding="async">
+            <div class="equip-overlay">
+              <p>Medium grind. Bloom for 30s, then pour in spirals.</p>
+            </div>
+          </div>
+          <h3>Pour-Over Dripper (V60)</h3>
+          <p class="desc">Ceramic cone with filters for bright, layered flavors.</p>
+          <div class="product-actions">
+            <button class="buy-btn" onclick="addToCart({
+              id: 'Pour-Over_Dripper',
+              name: 'Pour-Over Dripper (V60)',
+              price: 42.00,
+              type: 'equipment',
+              image: 'assets/img/pour_over_dripper.jpg'
+            })">
+              <span class="cart-icon">🛒</span> Add to cart — $42.00
+            </button>
+          </div>
+        </article>
+
+        <article class="equip" data-tip="Fine grind, inverted method. 90s press for clean, flexible extraction.">
+          <div class="equip-header">
+            <img src="assets/img/AeroPress.jpg" alt="AeroPress Brewer" loading="lazy" decoding="async">
+            <div class="equip-overlay">
+              <p>Fine grind. Inverted method, 90s press for clean extraction.</p>
+            </div>
+          </div>
+          <h3>AeroPress</h3>
+          <p class="desc">Lightweight and durable — perfect for travel or home brewing.</p>
+          <div class="product-actions">
+            <button class="buy-btn" onclick="addToCart({
+              id: 'AeroPress',
+              name: 'AeroPress',
+              price: 39.00,
+              type: 'equipment',
+              image: 'assets/img/AeroPress.jpg'
+            })">
+              <span class="cart-icon">🛒</span> Add to cart — $39.00
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+    <footer>
+      <div class="container"><p>&copy; 2025 Bean Boutique</p></div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/plugins-init.js"></script>
+    <script src="js/global.js"></script>
+    <script src="js/lazyload.js"></script>
+</body>
+</html>
